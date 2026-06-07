@@ -1,0 +1,44 @@
+### Login ADMIN
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### Login ARTIST
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "artist1",
+  "password": "123456"
+}
+
+### ADMIN get all artworks
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer YOUR_ADMIN_ACCESS_TOKEN
+
+### ARTIST get filtered artworks
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer YOUR_ARTIST_ACCESS_TOKEN
+
+### No token - should return 401
+GET http://localhost:8080/api/gallery/artworks
+
+### Refresh token
+POST http://localhost:8080/api/gallery/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN"
+}
+
+### Logout
+POST http://localhost:8080/api/gallery/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN"
+}
